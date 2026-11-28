@@ -2,37 +2,45 @@ import java.util.*;
 
 class Solution {
     public int[] solution(String[] genres, int[] plays) {
-        HashMap<String,Integer>map1 = new HashMap<>();
-        HashMap<String,List<int[]>>map2 = new HashMap<>();
+        HashMap<String,ArrayList<Integer>>map = new HashMap<>();
+        HashMap<String,Integer>total = new HashMap<>();
+        ArrayList<Integer> answer = new ArrayList<>();
         
         for(int i=0; i<genres.length; i++){
-            map1.put(genres[i], map1.getOrDefault(genres[i],0) + plays[i]);
+            total.put(genres[i],total.getOrDefault(genres[i],0) + plays[i]);
         }
-        List<String>list1 = new ArrayList<>(map1.keySet());
-        list1.sort((a,b) -> map1.get(b) - map1.get(a));
         
         for(int i=0; i<genres.length; i++){
-            if(!map2.containsKey(genres[i])) {
-                map2.put(genres[i], new ArrayList<>());
+            if(!map.containsKey(genres[i])){
+                map.put(genres[i], new ArrayList<>());
             }
-            map2.get(genres[i]).add(new int[]{i, plays[i]});
+            
+            map.get(genres[i]).add(i);
         }
         
-        List<Integer>answer = new ArrayList<>();
+        ArrayList<String>genreList = new ArrayList<>(total.keySet());
+        genreList.sort((a,b) -> total.get(b) - total.get(a));
         
-        for(String genre : list1){
-            List<int[]>songs = map2.get(genre);
+        for(String genre : genreList){
+            ArrayList<Integer>list = map.get(genre);
             
-            songs.sort((a,b) -> {
-                if(a[1] == b[1]) return a[0] - b[0];
-                return b[1] - a[1];
+            list.sort((a,b)->{
+                if(plays[a] == plays[b]) return a - b;
+                
+                return plays[b] - plays[a];
             });
             
-            answer.add(songs.get(0)[0]);
-            
-            if(songs.size() > 1) answer.add(songs.get(1)[0]);
+            for(int i=0; i<Math.min(2,list.size()); i++){
+                answer.add(list.get(i));
+            }
         }
         
-        return answer.stream().mapToInt(i->i).toArray();
+        int[]result = new int[answer.size()];
+        
+        for(int i=0; i<answer.size(); i++){
+            result[i] = answer.get(i);
+        }
+        
+        return result;
     }
 }
