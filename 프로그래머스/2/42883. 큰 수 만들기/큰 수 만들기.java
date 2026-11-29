@@ -2,24 +2,32 @@ import java.util.*;
 
 class Solution {
     public String solution(String number, int k) {
+        Stack<Integer>st = new Stack<>();
         StringBuilder sb = new StringBuilder();
-        Stack<Character>st = new Stack<>();
-        int count = 0;
         
         for(int i=0; i<number.length(); i++){
-            char c = number.charAt(i);
+            int n = (number.charAt(i)) - '0';
             
-            while(!st.isEmpty() && st.peek() < c && count < k){
+            while(k > 0 && !st.isEmpty() && st.peek() < n){
                 st.pop();
-                count++;
+                k--;
             }
-            st.push(c);
+            st.push(n);
         }
         
-        for(int i=0; i<number.length()-k; i++){
-            sb.append(st.get(i));
+        while(k > 0){
+            st.pop();
+            k--;
         }
         
-        return sb.toString();
+        int size = st.size();
+        
+        for(int i=0; i<size; i++){
+            int n = st.pop();
+            
+            sb.append(n);
+        }
+        
+        return sb.reverse().toString();
     }
 }
