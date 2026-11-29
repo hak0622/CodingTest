@@ -9,7 +9,10 @@ class Solution {
     }
     
     public void dfs(String cur, String word){
-        if(cur.equals(word)) answer = cnt;
+        if(cur.equals(word)){
+            answer = cnt;
+            return;
+        }
         
         if(cur.length() == 5) return;
         
