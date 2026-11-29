@@ -13,8 +13,8 @@ class Solution {
         
         if(arr[0].equals("0")) return "0";
         
-        for(int i=0; i<arr.length; i++){
-            sb.append(arr[i]);
+        for(String a : arr){
+            sb.append(a);
         }
         
         return sb.toString();
