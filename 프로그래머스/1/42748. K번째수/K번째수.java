@@ -2,22 +2,19 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] array, int[][] commands) {
-        int[]answer = new int[commands.length];
+        int[] answer = new int[commands.length];
         
         for(int i=0; i<commands.length; i++){
-            List<Integer>list = new ArrayList<>();
-            int start = commands[i][0] - 1;
-            int end = commands[i][1] - 1;
-            int num = commands[i][2] - 1;
+            int start = commands[i][0];
+            int end = commands[i][1];
+            int num = commands[i][2];
             
-            for(int j=start; j<=end; j++){
-                list.add(array[j]);
-            }
-            Collections.sort(list);
+            int[]arr = Arrays.copyOfRange(array,start-1,end);
             
-            answer[i] = list.get(num);
+            Arrays.sort(arr);
+            
+            answer[i] = arr[num-1];
         }
-        
         return answer;
     }
 }
