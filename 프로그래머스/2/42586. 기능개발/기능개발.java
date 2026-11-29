@@ -2,27 +2,27 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
-        List<Integer>list = new ArrayList<>();
         Stack<Integer>st = new Stack<>();
+        List<Integer>list = new ArrayList<>();
+        int cnt = 0;
         
-        int first = (int)Math.ceil((double)(100 - progresses[0]) /speeds[0]);
-        st.push(first);
-        int idx = 1;
-        
-        for(int i=1; i<progresses.length; i++){
-            int day = (int)Math.ceil((double)(100 - progresses[i]) / speeds[i]);
+        for(int i=0; i<progresses.length; i++){
+            int day = (int)Math.ceil((100 - progresses[i]) / (double)speeds[i]);
             
-            if(st.peek() < day){
-                list.add(idx);
+            if(!st.isEmpty() && st.peek() < day){
                 st.pop();
                 st.push(day);
-                idx = 1;
+                list.add(cnt);
+                cnt = 1;
+            }else if(!st.isEmpty() && st.peek() > day){
+                cnt++;
             }else{
-                idx++;
+                st.push(day);
+                cnt++;
             }
         }
         
-        list.add(idx);
+        if(!st.isEmpty()) list.add(cnt);
         
         return list.stream().mapToInt(i->i).toArray();
     }
