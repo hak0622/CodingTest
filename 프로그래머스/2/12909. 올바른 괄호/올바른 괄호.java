@@ -7,14 +7,13 @@ class Solution {
         for(int i=0; i<s.length(); i++){
             char c = s.charAt(i);
             
-            if(c == '('){
-                st.push(c);
-            }else{
-                if(st.isEmpty()) return false;
-                st.pop();
-            }
+            if(st.isEmpty() && c == ')') return false;
+            
+            if(!st.isEmpty() && c == ')') st.pop();
+            else st.push(c);
         }
         
+
         return st.isEmpty();
     }
 }
