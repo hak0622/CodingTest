@@ -1,21 +1,26 @@
 class Solution {
+    boolean[]visited;
     int answer = 0;
     
     public int solution(int k, int[][] dungeons) {
-        boolean[]visited = new boolean[dungeons.length];
-        dfs(k,dungeons,visited,0);
+        visited = new boolean[dungeons.length];
+        
+        dfs(k,dungeons,0);
+        
         return answer;
     }
     
-    public void dfs(int k, int[][] dungeons,boolean[]visited,int count){
-        if(answer < count) answer = count;
+    public int dfs(int k,int[][]dungeons,int cnt){
+        answer = Math.max(answer, cnt);
         
         for(int i=0; i<dungeons.length; i++){
-            if(!visited[i] && k >= dungeons[i][0]){
+            if(!visited[i] && dungeons[i][0] <= k){
                 visited[i] = true;
-                dfs(k - dungeons[i][1], dungeons, visited, count+1);
+                dfs(k-dungeons[i][1],dungeons,cnt+1);
                 visited[i] = false;
             }
         }
+        
+        return answer;
     }
 }
