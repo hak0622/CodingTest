@@ -4,31 +4,29 @@ class Solution {
     public int solution(int[] priorities, int location) {
         int answer = 0;
         Queue<int[]>q = new LinkedList<>();
+        PriorityQueue<Integer>pq = new PriorityQueue<>(Collections.reverseOrder());
         
         for(int i=0; i<priorities.length; i++){
-            q.add(new int[]{i,priorities[i]});
+            q.add(new int[]{priorities[i],i});
+            pq.add(priorities[i]);
         }
         
         while(!q.isEmpty()){
             int[]cur = q.poll();
-            boolean high = false;
             
-            for(int[]p : q){
-                if(cur[1] < p[1]){
-                    high = true;
-                    break;
-                }
-            }
+            int n = cur[0];
+            int idx = cur[1];
             
-            if(high){
+            if(n < pq.peek()){
                 q.add(cur);
             }else{
+                pq.poll();
                 answer++;
                 
-                if(cur[0] == location) return answer;
+                if(idx == location) return answer;
             }
+            
         }
-        
         return answer;
     }
 }
