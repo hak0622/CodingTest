@@ -1,21 +1,21 @@
 class Solution {
-    public int solution(int[][] sizes) {        
+    public int solution(int[][] sizes) {
+        int max1 = Integer.MIN_VALUE;
+        int max2 = Integer.MIN_VALUE;
+        
         for(int i=0; i<sizes.length; i++){
-            if(sizes[i][0] > sizes[i][1]) continue;
-            else{
-                int temp = sizes[i][1];
-                sizes[i][1] = sizes[i][0];
-                sizes[i][0] = temp;
-            }
+            int width = sizes[i][0];
+            int height = sizes[i][1];
+            
+            sizes[i][0] = Math.max(width,height);
+            sizes[i][1] = Math.min(width,height);
         }
         
-        int wmax = sizes[0][0];
-        int hmax = sizes[0][1];
-        
-        for(int i=1; i<sizes.length; i++){
-            wmax = Math.max(wmax, sizes[i][0]);
-            hmax = Math.max(hmax, sizes[i][1]);
+        for(int i=0; i<sizes.length; i++){
+            max1 = Math.max(max1, sizes[i][0]);
+            max2 = Math.max(max2, sizes[i][1]);
         }
-        return wmax * hmax;
+        
+        return max1 * max2;
     }
 }
