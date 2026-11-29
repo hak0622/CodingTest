@@ -1,26 +1,18 @@
 class Solution {
-    public int solution(int [][]board){
-        int n = board.length;
-        int m = board[0].length;
+    public int solution(int [][]board) {
+        int answer = 0;
+        int m = board.length;
+        int n = board[0].length;
         
-        int[][]dp = new int[n][m];
-        int max = 0;
-        
-        for(int i=0; i<n; i++){
-            for(int j=0; j<m; j++){
-                if(board[i][j] == 0) continue;
-                
-                if(i == 0 || j == 0){
-                    dp[i][j] = 1;
-                }else{
-                    dp[i][j] = Math.min(dp[i-1][j-1], Math.min(dp[i-1][j], dp[i][j-1]))+1;
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(i > 0 && j > 0 && board[i][j] == 1){
+                    board[i][j] = Math.min(Math.min(board[i-1][j],board[i][j-1]),board[i-1][j-1]) + 1;
                 }
-                
-                max = Math.max(max, dp[i][j]);
+                answer = Math.max(answer , board[i][j]);
             }
-            
-            
         }
-        return max * max;
+        
+        return answer * answer;
     }
 }
