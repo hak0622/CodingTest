@@ -1,21 +1,23 @@
+import java.util.*;
+
 class Solution {
     public int[] solution(int[] prices) {
-        int n = prices.length;
-        int[] answer = new int[n];
-
-        for (int i = 0; i < n; i++) {
-            int second = 0; 
-            
-            for (int j = i + 1; j < n; j++) {
-                second++; 
-                
-                if (prices[i] > prices[j]) {
-                    break;
-                }
+        Stack<Integer>st = new Stack<>();
+        int[]answer = new int[prices.length];
+        
+        for(int i=0; i<prices.length; i++){
+            while(!st.isEmpty() && prices[st.peek()] > prices[i]){
+                answer[st.peek()] = i - st.peek();
+                st.pop();
             }
-            answer[i] = second;
+            st.push(i);
         }
-
+        
+        for(int i=0; i<answer.length; i++){
+            if(answer[i] != 0) continue;
+            answer[i] = prices.length - i - 1;
+        }
+        
         return answer;
     }
 }
