@@ -4,10 +4,11 @@ class Solution {
     int[]parent;
     
     public int solution(int n, int[][] costs) {
-        Arrays.sort(costs,(a,b)->a[2]-b[2]);
-        
-        parent = new int[n];
         int answer = 0;
+        parent = new int[n];
+        int[]cost = new int[costs.length];
+        
+        Arrays.sort(costs,(a,b)-> a[2]-b[2]);
         
         for(int i=0; i<n; i++){
             parent[i] = i;
@@ -23,6 +24,7 @@ class Solution {
                 answer = answer + c;
             }
         }
+        
         return answer;
     }
     
@@ -34,7 +36,7 @@ class Solution {
     }
     
     public int find(int a){
-        if(a == parent[a]) return a;
+        if(parent[a] == a) return a;
         
         return parent[a] = find(parent[a]);
     }
