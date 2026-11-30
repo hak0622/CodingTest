@@ -1,9 +1,9 @@
 import java.util.*;
 
 class Solution {
+    boolean[][]visited;
     int[]dx = {-1,1,0,0};
     int[]dy = {0,0,-1,1};
-    boolean[][]visited;
     
     public int solution(int[][] maps) {
         int m = maps.length;
@@ -12,7 +12,6 @@ class Solution {
         visited = new boolean[m][n];
         
         Queue<int[]>q = new LinkedList<>();
-        
         q.add(new int[]{0,0,1});
         visited[0][0] = true;
         
@@ -30,8 +29,8 @@ class Solution {
                 int ny = y + dy[d];
                 
                 if(nx >= 0 && nx < m && ny >= 0 && ny < n && !visited[nx][ny] && maps[nx][ny] == 1){
-                    visited[nx][ny] = true;
                     q.add(new int[]{nx,ny,dist+1});
+                    visited[nx][ny] = true;
                 }
             }
         }
