@@ -3,24 +3,24 @@ import java.util.*;
 class Solution {
     public int solution(int[] scoville, int K) {
         PriorityQueue<Integer>pq = new PriorityQueue<>();
-        int cnt = 0;
+        int answer = 0;
         
         for(int s : scoville){
             pq.add(s);
         }
         
-        while(pq.peek() < K){
-            if(pq.size() < 2) return -1;
+        while(pq.size() > 1 && pq.peek() < K){
+            int s1 = pq.poll();
+            int s2 = pq.poll();
             
-            int n1 = pq.poll();
-            int n2 = pq.poll();
+            int newS = s1 + s2 * 2;
             
-            int mix = n1 + (n2 * 2);
-            
-            pq.add(mix);
-            cnt++;
+            pq.add(newS);
+            answer++;
         }
         
-        return cnt;
+        if(pq.peek() < K) return -1;
+        
+        return answer;
     }
 }
