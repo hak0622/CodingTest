@@ -2,59 +2,56 @@ import java.util.*;
 
 class Solution {
     boolean[][]visited;
-    char[][]map;
-    int n;
-    int m;
-    int[]dx=new int[]{-1,1,0,0};
-    int[]dy=new int[]{0,0,-1,1};
+    int[]dx = {-1,1,0,0};
+    int[]dy = {0,0,-1,1};
     
     public int[] solution(String[] maps) {
-        n = maps.length;
-        m = maps[0].length();
-        visited = new boolean[n][m];
-        map = new char[n][m];
-
-        for (int i = 0; i < n; i++) {
-            map[i] = maps[i].toCharArray();
-        }
+        List<Integer>list = new ArrayList<>();
         
-        List<Integer> daysList = new ArrayList<>();
-
-        for(int i=0; i<n; i++){
-            for(int j=0; j<m; j++){
-                if(!visited[i][j]&&map[i][j]!='X'){
-                    int sum = dfs(i,j);
-                    daysList.add(sum);
+        int m = maps.length;
+        int n = maps[0].length();
+        
+        visited = new boolean[m][n];
+        
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(maps[i].charAt(j) != 'X' && !visited[i][j]){
+                    list.add(bfs(maps,i,j));
                 }
             }
         }
-
-        if (daysList.isEmpty()) {
-            return new int[]{-1};
-        }
-
-        Collections.sort(daysList);
-        int[] answer = new int[daysList.size()];
-        for (int i = 0; i < daysList.size(); i++) {
-            answer[i] = daysList.get(i);
-        }
-
-        return answer;
+        
+        if(list.isEmpty()) return new int[]{-1};
+        
+        Collections.sort(list);
+        
+        return list.stream().mapToInt(i->i).toArray();
     }
-
-    private int dfs(int x, int y) {
-        visited[x][y]=true;
-        int sum = map[x][y] - '0';
+    
+    public int bfs(String[]maps, int x, int y){
+        Queue<int[]>q = new LinkedList<>();
         
-        for(int d=0; d<4; d++){
-            int nx = x+dx[d];
-            int ny = y+dy[d];
-            if(nx>=0 && nx<n && ny>=0 && ny<m){
-                if(!visited[nx][ny]&&map[nx][ny]!='X'){
-                    sum=sum+dfs(nx,ny);
+        q.add(new int[]{x,y});
+        visited[x][y] = true;
+        
+        int sum = 0;
+        
+        while(!q.isEmpty()){
+            int[]cur = q.poll();
+            
+            sum = sum + maps[cur[0]].charAt(cur[1]) - '0';
+            
+            for(int d=0; d<4; d++){
+                int nx = cur[0] + dx[d];
+                int ny = cur[1] + dy[d];
+                
+                if(nx >= 0 && nx < maps.length &&  ny >= 0 && ny < maps[0].length() && !visited[nx][ny] && maps[nx].charAt(ny) != 'X'){
+                    q.add(new int[]{nx,ny});
+                    visited[nx][ny] = true;
                 }
             }
         }
+        
         return sum;
     }
 }
