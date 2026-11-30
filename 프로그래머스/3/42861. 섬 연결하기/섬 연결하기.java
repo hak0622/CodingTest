@@ -2,17 +2,16 @@ import java.util.*;
 
 class Solution {
     int[]parent;
+    int answer = 0;
     
     public int solution(int n, int[][] costs) {
-        int answer = 0;
         parent = new int[n];
-        int[]cost = new int[costs.length];
-        
-        Arrays.sort(costs,(a,b)-> a[2]-b[2]);
         
         for(int i=0; i<n; i++){
             parent[i] = i;
         }
+        
+        Arrays.sort(costs,(a,b)->a[2]-b[2]);
         
         for(int i=0; i<costs.length; i++){
             int a = costs[i][0];
@@ -21,7 +20,7 @@ class Solution {
             
             if(find(a) != find(b)){
                 union(a,b);
-                answer = answer + c;
+                answer += c;
             }
         }
         
