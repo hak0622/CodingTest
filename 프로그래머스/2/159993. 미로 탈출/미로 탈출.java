@@ -1,70 +1,74 @@
 import java.util.*;
 
 class Solution {
+    int[]dx = {-1,1,0,0};
+    int[]dy = {0,0,-1,1};
+    boolean[][]visited;
+    
     public int solution(String[] maps) {
-        int n = maps.length;
-        int m = maps[0].length();
-        char[][] map = new char[n][m];
+        int m = maps.length;
+        int n = maps[0].length();
         
-        int[]start = new int[2];
-        int[]lever = new int[2];
-        int[]exit = new int[2];
+        visited = new boolean[m][n];
         
-        for(int i=0; i<n; i++){
-            map[i] = maps[i].toCharArray();
-            for(int j=0; j<m; j++){
-                if(map[i][j] == 'S'){
-                    start[0] = i;
-                    start[1] = j;
-                }else if(map[i][j] == 'L'){
-                    lever[0] = i;
-                    lever[1] = j;
-                }else if (map[i][j] == 'E'){
-                    exit[0] = i;
-                    exit[1] = j;
+        int sx = 0;
+        int sy = 0;
+        
+        int ex = 0;
+        int ey = 0;
+        
+        int lx = 0;
+        int ly = 0;
+        
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(maps[i].charAt(j) == 'S'){
+                    sx = i;
+                    sy = j;
+                }else if(maps[i].charAt(j) == 'E'){
+                    ex = i;
+                    ey = j;
+                }else if(maps[i].charAt(j) == 'L'){
+                    lx = i;
+                    ly = j;
                 }
             }
         }
-        int toLever = bfs(map,start,lever,n,m);
-        if(toLever == -1){
-            return -1;
-        }
         
-        int toExit = bfs(map,lever,exit,n,m);
-        if(toExit == -1){
-            return -1;
-        }
+        int dist1 = bfs(maps,sx,sy,lx,ly);
+        int dist2 = bfs(maps,lx,ly,ex,ey);
         
-        return toLever + toExit;
+        if(dist1 == -1 || dist2 == -1) return -1;
+        
+        return dist1 + dist2;
     }
     
-    private int bfs(char[][]map,int[]start,int[]target,int n, int m){
-        boolean[][]visited = new boolean[n][m];
-        int[] dx = {0,0,-1,1};
-        int[] dy = {-1,1,0,0};
+    public int bfs(String[]maps, int sx, int sy, int ex, int ey){
+        int m = maps.length;
+        int n = maps[0].length();
         
-        Queue<int[]> q = new LinkedList<>();
-        q.add(new int[]{start[0],start[1],0});
-        visited[start[0]][start[1]] = true;
+        visited = new boolean[m][n];
+        
+        Queue<int[]>q = new LinkedList<>();
+        q.add(new int[]{sx,sy,0});
+        visited[sx][sy] = true;
         
         while(!q.isEmpty()){
-            int[] current = q.remove();
-            int x = current[0];
-            int y = current[1];
-            int distance = current[2];
+            int[]cur = q.poll();
+            
+            int x = cur[0];
+            int y = cur[1];
+            int dist = cur[2];
+            
+            if(x == ex && y == ey) return dist;
             
             for(int d=0; d<4; d++){
                 int nx = x + dx[d];
                 int ny = y + dy[d];
                 
-                if(nx>=0 && nx<n && ny>=0 && ny<m && map[nx][ny] != 'X'){
-                    if(!visited[nx][ny]){
-                        if(nx == target[0] && ny ==target[1]){
-                            return distance + 1;
-                        }
-                        q.offer(new int[]{nx,ny,distance+1});
-                        visited[nx][ny] = true;
-                    }
+                if(nx >= 0 && nx < m && ny >= 0 && ny < n && !visited[nx][ny] && maps[nx].charAt(ny) != 'X'){
+                    q.add(new int[]{nx,ny,dist+1});
+                    visited[nx][ny] = true;
                 }
             }
         }
