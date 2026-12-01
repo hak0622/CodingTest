@@ -3,23 +3,30 @@ import java.util.*;
 class Solution {
     public String[] solution(String[] record) {
         HashMap<String,String>map = new HashMap<>();
-        ArrayList<String>list = new ArrayList<>();
+        List<String>list = new ArrayList<>();
         
         for(int i=0; i<record.length; i++){
             String[]arr = record[i].split(" ");
             
-            if(arr[0].equals("Enter") || arr[0].equals("Change")){
-                map.put(arr[1],arr[2]);
+            String move = arr[0];
+            String uid = arr[1];
+            
+            if(move.equals("Enter") || move.equals("Change")){
+                String name = arr[2];
+                map.put(uid,name);
             }
         }
         
         for(int i=0; i<record.length; i++){
             String[]arr = record[i].split(" ");
-            String name = map.get(arr[1]);
             
-            if(arr[0].equals("Enter")){
+            String move = arr[0];
+            String uid = arr[1];
+            String name = map.get(uid);
+            
+            if(move.equals("Enter")){
                 list.add(name + "님이 들어왔습니다.");
-            }else if(arr[0].equals("Leave")){
+            }else if(move.equals("Leave")){
                 list.add(name + "님이 나갔습니다.");
             }
         }
