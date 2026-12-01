@@ -1,14 +1,16 @@
 class Solution {
     boolean[]visited;
-    int answer = 0;
+    int answer = Integer.MIN_VALUE;
     
     public int solution(int k, int[][] dungeons) {
         visited = new boolean[dungeons.length];
+        
         dfs(k,dungeons,0);
+        
         return answer;
     }
     
-    public void dfs(int k, int[][]dungeons, int cnt){
+    public void dfs(int k, int[][]dungeons,int cnt){
         for(int i=0; i<dungeons.length; i++){
             if(k >= dungeons[i][0] && !visited[i]){
                 visited[i] = true;
