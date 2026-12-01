@@ -6,25 +6,25 @@ class Solution {
     
     public int solution(String numbers) {
         visited = new boolean[numbers.length()];
-        int answer = 0;
-        
         dfs(numbers,"");
         
-        for(int n :set){
-            if(isPrime(n)) answer++;
-        }
-        
-        return answer;
+        return set.size();
     }
     
     public void dfs(String numbers, String cur){
-        if(!cur.isEmpty()) set.add(Integer.parseInt(cur));
+        if(!cur.isEmpty()){
+            int num = Integer.parseInt(cur);
+            
+            if(isPrime(num)) set.add(num);
+        }
         
         for(int i=0; i<numbers.length(); i++){
             if(visited[i]) continue;
             
+            char c = numbers.charAt(i);
+            
             visited[i] = true;
-            dfs(numbers, cur + numbers.charAt(i));
+            dfs(numbers, cur + c);
             visited[i] = false;
         }
     }
