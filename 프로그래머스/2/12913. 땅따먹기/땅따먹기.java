@@ -1,32 +1,30 @@
 class Solution {
     int solution(int[][] land) {
-        int n = land.length;
+        int m = land.length;
+        int n = land[0].length;
+        
         int answer = 0;
         
-        int[][]dp = new int[n][4];
+        int[][]score = new int[m][n];
         
-        for(int i=0; i<4; i++){
-            dp[0][i] = land[0][i]; 
+        for(int i=0; i<n; i++){
+            score[0][i] = land[0][i];
         }
         
-        for(int i=1; i<n; i++){
-            for(int j=0; j<4; j++){
-                int max = 0;
-                
-                for(int k=0; k<4; k++){
+        for(int i=1; i<m; i++){
+            for(int j=0; j<n; j++){
+                for(int k=0; k<n; k++){
                     if(j == k) continue;
                     
-                    max = Math.max(max, dp[i-1][k]);
+                    score[i][j] = Math.max(score[i][j], score[i-1][k] + land[i][j]);
                 }
-                
-                dp[i][j] = land[i][j] + max;
             }
         }
         
-        for(int i=0; i<4; i++){
-            answer = Math.max(answer,dp[n-1][i]);
+        for(int i=0; i<n; i++){
+            answer = Math.max(answer, score[m-1][i]);
         }
-
+        
         return answer;
     }
 }
