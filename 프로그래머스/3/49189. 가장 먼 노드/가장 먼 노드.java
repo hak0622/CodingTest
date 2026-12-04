@@ -2,24 +2,24 @@ import java.util.*;
 
 class Solution {
     public int solution(int n, int[][] edge) {
-        int answer = 0;
-        int max = 0;
-        
-        List<List<Integer>>graph = new ArrayList<>();
+        List<List<Integer>>list = new ArrayList<>();
         Queue<Integer>q = new LinkedList<>();
         boolean[]visited = new boolean[n+1];
         int[]dist = new int[n+1];
         
+        int max = 0;
+        int answer = 0;
+        
         for(int i=0; i<=n; i++){
-            graph.add(new ArrayList<>());
+            list.add(new ArrayList<>());
         }
         
         for(int[]e : edge){
             int a = e[0];
             int b = e[1];
             
-            graph.get(a).add(b);
-            graph.get(b).add(a);
+            list.get(a).add(b);
+            list.get(b).add(a);
         }
         
         q.add(1);
@@ -29,7 +29,7 @@ class Solution {
         while(!q.isEmpty()){
             int cur = q.poll();
             
-            for(int next : graph.get(cur)){
+            for(int next : list.get(cur)){
                 if(!visited[next]){
                     visited[next] = true;
                     q.add(next);
@@ -45,6 +45,7 @@ class Solution {
         for(int i=1; i<=n; i++){
             if(max == dist[i]) answer++;
         }
+        
         return answer;
     }
 }
