@@ -1,36 +1,33 @@
 class Solution {
     public int solution(String dartResult) {
-        int[]scores = new int[3];
         int idx = -1;
-        String tempNum = "";
+        int[]score = new int[3];
         
         for(int i=0; i<dartResult.length(); i++){
             char c = dartResult.charAt(i);
             
             if(Character.isDigit(c)){
-                tempNum = tempNum + c;
-            }else if(c == 'S' || c=='D' || c=='T'){
                 idx++;
-                int score = Integer.parseInt(tempNum);
                 
-                if(c == 'S'){
-                    scores[idx] = score;
-                }else if(c == 'D'){
-                    scores[idx] = score * score;
-                }else if(c == 'T'){
-                    scores[idx] = score * score * score;
+                if(c == '1' && dartResult.charAt(i+1) == '0'){
+                    score[idx] = 10;
+                    i++;
+                }else{
+                    score[idx] = c - '0';
                 }
-                tempNum = "";
+            }else if(c == 'D'){
+                score[idx] = score[idx] * score[idx];
+            }else if(c == 'T'){
+                score[idx] = score[idx] * score[idx] * score[idx];
             }else if(c == '*'){
-                scores[idx] = scores[idx] * 2;
-                if(idx > 0){
-                    scores[idx - 1] = scores[idx - 1] * 2;
-                }
+                score[idx] = score[idx] * 2;
+                
+                if(idx > 0) score[idx - 1] = score[idx - 1] * 2;
             }else if(c == '#'){
-                scores[idx] = scores[idx] * -1;
+                score[idx] = score[idx] * -1;
             }
         }
         
-        return scores[0] + scores[1] + scores[2];
+        return score[0] + score[1] + score[2];
     }
 }
