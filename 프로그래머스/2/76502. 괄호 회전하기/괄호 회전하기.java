@@ -5,26 +5,25 @@ class Solution {
         int answer = 0;
         int n = s.length();
         
-        
         for(int i=0; i<n; i++){
             Stack<Character>st = new Stack<>();
-            boolean valid = true;
+            boolean check = true;
             
-            for(int j=0; j<n; j++){
-                char c = s.charAt((i+j) % n);
+            for(int j=i; j<i+n; j++){
+                char c = s.charAt(j % n);
                 
-                if(st.isEmpty() && (c == ']' || c == ')' || c == '}')){
-                    valid = false;
+                if(st.isEmpty() && (c == ')' || c == ']' || c == '}')) {
+                    check = false;
                     break;
-                }
-                
-                if(!st.isEmpty() && ((st.peek() == '[' && c == ']') || (st.peek() == '{' && c == '}') || (st.peek() == '(' && c == ')'))){
+                }else if(!st.isEmpty() && ((st.peek() == '(' && c == ')') || (st.peek() == '[' && c == ']') || (st.peek() == '{' && c == '}'))){
                     st.pop();
                 }else{
                     st.push(c);
                 }
             }
-            if(valid && st.isEmpty()) answer++;
+            
+            if(st.isEmpty() && check) answer++;
+            
         }
         return answer;
     }
