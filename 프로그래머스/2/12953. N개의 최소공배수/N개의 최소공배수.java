@@ -3,8 +3,7 @@ class Solution {
         int answer = arr[0];
         
         for(int i=1; i<arr.length; i++){
-            int n = gcd(answer,arr[i]);
-            answer = answer / n * arr[i];
+            answer = answer * arr[i] / gcd(answer, arr[i]);
         }
         
         return answer;
