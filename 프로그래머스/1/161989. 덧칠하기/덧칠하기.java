@@ -1,14 +1,15 @@
 class Solution {
     public int solution(int n, int m, int[] section) {
         int answer = 0;
-        int paint = 0;
+        int idx = 0;
         
         for(int i=0; i<section.length; i++){
-            if(section[i] > paint){
-                answer++;
-                paint = section[i] + m - 1;
-            }
+            if(idx >= section[i]) continue;
+            
+            idx = section[i] + m - 1;
+            answer++;
         }
+        
         return answer;
     }
 }
