@@ -1,15 +1,13 @@
 class Solution {
     public int solution(int n, int k) {
         int answer = 0;
-        String num = Integer.toString(n,k);
-        String[]arr = num.split("0");
+        String s = Integer.toString(n,k);
+        String[]arr = s.split("0");
         
         for(int i=0; i<arr.length; i++){
             if(arr[i].isEmpty()) continue;
             
-            long change = Long.parseLong(arr[i]);
-            
-            if(isPrime(change)) answer++;
+            if(isPrime(Long.parseLong(arr[i]))) answer++;
         }
         
         return answer;
