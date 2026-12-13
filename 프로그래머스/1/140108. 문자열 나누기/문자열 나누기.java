@@ -1,32 +1,25 @@
 class Solution {
     public int solution(String s) {
-        int answer = 0;
-        int diff = 0;
+        int ans = 0;
         int same = 0;
-        char c = ' ';
+        int diff = 0;
+        char x = 0;
         
         for(int i=0; i<s.length(); i++){
-            char ch = s.charAt(i);
+            if(same == 0 && diff == 0) x = s.charAt(i);
             
-            if(same == 0 && diff == 0){
-                c = ch;
-            }
-            
-            if(c == ch){
-                same++;
-            }else{
-                diff++;
-            }
+            if(s.charAt(i) == x) same++;
+            else diff++;
             
             if(same == diff){
-                answer++;
+                ans++;
                 same = 0;
                 diff = 0;
             }
         }
         
-        if(same != 0 || diff != 0) answer++;
+        if(same != 0 || diff != 0) ans++;
         
-        return answer;
+        return ans;
     }
 }
