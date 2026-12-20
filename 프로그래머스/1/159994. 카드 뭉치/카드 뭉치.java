@@ -1,15 +1,16 @@
-import java.util.*;
-
 class Solution {
     public String solution(String[] cards1, String[] cards2, String[] goal) {
-        int idx1 = 0;
-        int idx2 = 0;
+        int cardIdx1 = 0;
+        int cardIdx2 = 0;
+        int goalIdx = 0;
         
-        for(String g : goal){
-            if(idx1 < cards1.length && cards1[idx1].equals(g)){
-                idx1++;
-            }else if(idx2 < cards2.length && cards2[idx2].equals(g)){
-                idx2++;
+        while(goalIdx < goal.length){
+            if(cardIdx1 < cards1.length && cards1[cardIdx1].equals(goal[goalIdx])){
+                cardIdx1++;
+                goalIdx++;
+            }else if(cardIdx2 < cards2.length && cards2[cardIdx2].equals(goal[goalIdx])){
+                cardIdx2++;
+                goalIdx++;
             }else{
                 return "No";
             }
